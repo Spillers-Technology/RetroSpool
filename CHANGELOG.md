@@ -13,9 +13,19 @@ All notable changes to retrospool are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-12-15
+
+### Changed
+- Add a Temurin 21 pull request check for the runtime classpath, unit tests,
+  license gate, packaged libraries and PostgreSQL migrations. Document a
+  local Docker image build for installations without registry access.
+
 ### Security
 - Move the Java 21 backend to Spring Boot 3.5.16 with newer compatible
-  Tomcat, PostgreSQL JDBC, Jackson and Logback patches. The 3.5 line has
+  Tomcat, PostgreSQL JDBC, Jackson and Logback patches. Spring MVC 6.2.19
+  still has advisories for [SSE fragment rendering](https://github.com/advisories/GHSA-j9f9-w8pj-32f8)
+  and [XsltView](https://github.com/advisories/GHSA-pc63-qcmh-9cmg).
+  Review found no direct use of either feature. The Spring Boot 3.5 line has
   reached the end of open-source support. Track the supported-line migration
   in [#7](https://github.com/Spillers-Technology/RetroSpool/issues/7).
 

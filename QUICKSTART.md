@@ -4,9 +4,10 @@
 IBM i output queues — no printer-session emulation, no dedicated Windows box babysitting
 an ACS session — and turns spool files into PDFs.
 
-Two ways to run it. If you have Docker, use Docker — it's one file and one command.
+Use the Java 21 ZIP in Option 2 if the versioned image is unavailable.
+For Docker, build the exact tag locally if the registry does not provide it.
 
-> **Where the project is today (v0.3.0, pre-1.0):** the capture engine — format
+> **Where the project is today (v0.3.1, pre-1.0):** the capture engine — format
 > sniffing, PCL splitting, PCL→PDF rendering, tenant-scoped storage — is built and
 > verified end-to-end; the authenticated admin console covers submissions, tenants,
 > captures, and Test Connection; and the **public HOD/WS submission intake** (upload a
@@ -16,9 +17,17 @@ Two ways to run it. If you have Docker, use Docker — it's one file and one com
 
 ---
 
+## Upgrade from 0.3.0
+
+The database schema remains at V4. Back up PostgreSQL and retain your
+encryption keys before upgrading. Check `/api/health`, admin sign-in and
+tenant destinations after startup. If those checks fail, stop the app and
+restore the prior JAR with the same configuration. The prior JAR contains
+older dependencies, so restrict access until a patched build is available.
+
 ## Upgrade from 0.2.0
 
-Back up PostgreSQL and retain your existing encryption keys before starting 0.3.0.
+Back up PostgreSQL and retain your existing encryption keys before starting 0.3.1.
 Flyway V4 normalizes stored SFTP and FTPS settings and protects delivery history.
 After startup, check `/api/health` and open a tenant's **Destinations** tab to
 confirm the existing settings. Use **Pause** for a destination with delivery
@@ -28,17 +37,26 @@ To roll back, stop writes, preserve the current database, then restore the
 pre-upgrade database and matching 0.2.0 application together. Reconcile any
 changes made after the backup before reopening access.
 
-## Option 1 — Docker (recommended)
+## Local image build
+
+If the published image is unavailable, build from the release tag before
+running Compose. This uses the same tag that the quickstart file requests.
+
+```bash
+docker build -t ghcr.io/spillers-technology/retrospool:0.3.1 https://github.com/Spillers-Technology/RetroSpool.git#v0.3.1
+```
+
+## Option 1 — Docker
 
 You need: [Docker](https://docs.docker.com/get-docker/) with Compose. That's it.
 
 ```bash
 mkdir retrospool && cd retrospool
-curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.3.0/quickstart/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.3.1/quickstart/docker-compose.yml
 docker compose up -d
 ```
 
-This pulls RetroSpool from `ghcr.io/spillers-technology/retrospool` and starts
+This uses the versioned RetroSpool image and starts
 everything it needs (PostgreSQL, object storage, the PDF renderer) — all internal,
 nothing exposed except Retrospool on localhost port 8080. Open
 <http://localhost:8080> for the local admin console; the quickstart provides a
@@ -91,18 +109,18 @@ have to read a lawyer's opinion on. Temurin means you never have to think about 
 
 ```bash
 # 1. Download the zip and its checksum from the releases page, then verify:
-sha256sum -c retrospool-0.3.0.zip.sha256        # Linux
-shasum -a 256 -c retrospool-0.3.0.zip.sha256    # macOS
+sha256sum -c retrospool-0.3.1.zip.sha256        # Linux
+shasum -a 256 -c retrospool-0.3.1.zip.sha256    # macOS
 # Windows (PowerShell): compare the two outputs
-#   Get-FileHash retrospool-0.3.0.zip; Get-Content retrospool-0.3.0.zip.sha256
+#   Get-FileHash retrospool-0.3.1.zip; Get-Content retrospool-0.3.1.zip.sha256
 
 # 2. Unzip. The bundle includes a docker-compose.yml for the supporting services
 #    (PostgreSQL, MinIO, and the PDF renderer built from the bundled source):
-cd retrospool-0.3.0
+cd retrospool-0.3.1
 docker compose up -d
 
 # 3. Run it:
-java -jar retrospool-0.3.0.jar --retrospool.admin.dev-user=local-admin
+java -jar retrospool-0.3.1.jar --retrospool.admin.dev-user=local-admin
 ```
 
 The app reads its configuration from environment variables — `DB_URL`, `DB_USER`,

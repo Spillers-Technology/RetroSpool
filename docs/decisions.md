@@ -309,7 +309,7 @@ and live destination connection tests remain with Phase 5 and do not claim IBM i
 validation.
 
 ### D-026 — Interim Java 21 runtime update
-**Proposed** · 2026-12-15
+**Accepted** · 2026-12-15
 
 The 0.3.0 archive contains Spring Boot 3.4.1. Move to 3.5.16 to update
 the managed framework, security and persistence dependencies while keeping
