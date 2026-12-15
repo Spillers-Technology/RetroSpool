@@ -307,3 +307,19 @@ secret row remains orphaned rather than inventing lifecycle policy here.
 This decision completes destination CRUD/editor scope only. Export dispatch, retries,
 and live destination connection tests remain with Phase 5 and do not claim IBM i host
 validation.
+
+### D-026 — Interim Java 21 runtime update
+**Accepted** · 2026-12-15
+
+The 0.3.0 archive contains Spring Boot 3.4.1. Move to 3.5.16 to update
+the managed framework, security and persistence dependencies while keeping
+the Java 21 runtime and existing application APIs. This supersedes the
+Boot pin and Testcontainers override recorded earlier. Boot now manages
+Testcontainers 1.21.4 directly. Retain the versioned Docker API path.
+
+[Spring identifies 3.5.16 as its final open-source 3.5 release](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/).
+This change reduces exposure while a supported platform migration is evaluated.
+Updated Tomcat, JDBC, Jackson, Logback, Netty and Log4j versions override
+the frozen defaults. Re-evaluate these overrides at the next platform upgrade.
+Check the runtime classpath, packaged libraries, unit tests, licensing and
+PostgreSQL migrations on JDK 21 before accepting changes to these versions.

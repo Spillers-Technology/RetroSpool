@@ -15,9 +15,14 @@ via [JTOpen](https://github.com/IBM/JTOpen)**, reads the bytes, and takes it fro
 
 ## Get started
 
+For v0.3.1, start with the [Java 21 ZIP](https://github.com/Spillers-Technology/RetroSpool/releases/tag/v0.3.1)
+and [JAR instructions](QUICKSTART.md#option-2--run-the-jar). The Docker path
+below needs the versioned image. If the registry cannot provide it, follow
+the [local image build instructions](QUICKSTART.md#local-image-build) first.
+
 ```bash
 mkdir retrospool && cd retrospool
-curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.3.0/quickstart/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.3.1/quickstart/docker-compose.yml
 docker compose up -d
 curl http://localhost:8080/api/health
 ```
@@ -130,7 +135,7 @@ docker run --rm -v "$PWD:/app" -w /app -v spool-gradle-cache:/home/gradle/.gradl
   gradle:8.10.2-jdk21 gradle build --no-daemon
 
 # run
-java -jar build/libs/retrospool-0.3.0.jar
+java -jar build/libs/retrospool-0.3.1.jar
 ```
 
 Integration tests (Testcontainers: real Postgres, MinIO, and the actual gpcl6
@@ -146,7 +151,7 @@ Architecture, data model, the phased plan, and an append-only decision log live 
 
 ## Status
 
-**v0.3.0 — pre-1.0.** Both ingestion *edges* now exist in the app: companies self-serve
+**v0.3.1 — pre-1.0.** Both ingestion *edges* now exist in the app: companies self-serve
 onboard through the public HOD/WS intake, and operators approve them into active tenants.
 The **queue poller** and **export execution** remain the last planned pieces — both gated
 on a live IBM i host (D-011), which is also what 1.0.0 waits on.

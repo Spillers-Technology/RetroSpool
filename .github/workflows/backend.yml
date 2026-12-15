@@ -1,0 +1,36 @@
+name: Backend verification
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'gradle/**'
+      - 'gradle*.properties'
+      - 'gradlew'
+      - '*.gradle.kts'
+      - '.github/workflows/backend.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Verify runtime classpath and packaged libraries
+        run: |
+          ./gradlew --no-daemon --console=plain --max-workers=2 dependencies --configuration runtimeClasspath
+          ./gradlew --no-daemon --console=plain --max-workers=2 test licenseGate bootJar
+          jar tf build/libs/retrospool-*.jar | grep '^BOOT-INF/lib/.*\.jar$' | sort
+      - name: Verify migrations and persistence with PostgreSQL 16
+        run: ./gradlew --no-daemon --console=plain --max-workers=2 integrationTest --tests '*PersistenceIntegrationTest'
