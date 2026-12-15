@@ -13,6 +13,12 @@ All notable changes to retrospool are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Move the Java 21 backend to Spring Boot 3.5.16 with newer compatible
+  Tomcat, PostgreSQL JDBC, Jackson and Logback patches. The 3.5 line has
+  reached the end of open-source support. Track the supported-line migration
+  in [#7](https://github.com/Spillers-Technology/RetroSpool/issues/7).
+
 ## [0.3.0] — 2026-12-15
 
 Back up PostgreSQL before upgrading. See the [migration and rollback instructions](QUICKSTART.md#upgrade-from-020).

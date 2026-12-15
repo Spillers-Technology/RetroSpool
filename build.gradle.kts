@@ -1,6 +1,6 @@
 plugins {
     java
-    id("org.springframework.boot") version "3.4.1"
+    id("org.springframework.boot") version "3.5.16"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -20,9 +20,12 @@ repositories {
     mavenCentral()
 }
 
-// Spring Boot 3.4.1 manages Testcontainers 1.20.4, whose docker-java negotiates an API
-// version Docker Engine 29+ rejects (400 on /info). Override the managed version.
-extra["testcontainers.version"] = "1.21.3"
+// Spring Boot 3.5.16 manages Testcontainers 1.21.4. Keep the Java 21 runtime
+// on compatible patch lines while the move to a supported Boot line is reviewed.
+extra["tomcat.version"] = "10.1.63"
+extra["postgresql.version"] = "42.7.15"
+extra["jackson-bom.version"] = "2.21.10"
+extra["logback.version"] = "1.5.38"
 
 dependencies {
     // --- Web / persistence / ops (Apache-2.0) ---
