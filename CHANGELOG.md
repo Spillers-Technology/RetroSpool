@@ -13,6 +13,11 @@ All notable changes to retrospool are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-15
+
+Back up PostgreSQL before upgrading. See the [migration and rollback instructions](QUICKSTART.md#upgrade-from-020).
+Destination configuration is available in this release. Automatic delivery remains planned.
+
 ### Added
 - Authenticated, CSRF-protected export-destination management: create, edit, pause/enable,
   and delete APIs plus a type-aware S3/SFTP/FTPS editor in each tenant's Destinations tab.
@@ -28,6 +33,9 @@ All notable changes to retrospool are documented here. The format follows
   409 policy race-safe and preserving delivery history.
 
 ### Security
+- Update React Router DOM to 6.30.6, PostCSS to 8.5.35, Autoprefixer to 10.4.27
+  and Tailwind CSS to 3.4.19. Additional runtime review continues in
+  [issue #7](https://github.com/Spillers-Technology/RetroSpool/issues/7).
 - Pin the frontend development server to Vite 8.1.7 for
   [CVE-2026-140097](docs/security/CVE-2026-140097.md).
 - SFTP/FTPS passwords pass through `SecretWriter` once and are represented to clients

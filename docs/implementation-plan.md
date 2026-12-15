@@ -126,7 +126,7 @@ Boot a Spring Boot app that runs Flyway against Postgres and serves health.
   mutations, and audited submission decisions.
 - Tenant-scoping remains enforced as a test gate; capture downloads look up tenant and
   capture ids together.
-- **Delivered after v0.2.0 (D-025):** audited export-destination create/update,
+- **Delivered in v0.3.0 (D-025):** audited export-destination create/update,
   enable/disable, and safe delete. Configs are validated by type; passwords are accepted
   only for SFTP/FTPS and stored via the write-only secret backend. Every row lookup uses
   `(tenantId, destinationId)` and cross-tenant ids return 404.
@@ -160,7 +160,7 @@ Boot jar/container and uses same-origin authenticated APIs.
 **Delivered in v0.2.0:** the standalone public `/submit` page (WS/HOD upload → parsed-draft
 review → Test Connection → submit → confirmation), rendered outside the admin identity gate.
 
-**Delivered after v0.2.0 (D-025):** the in-console export-destination editor with
+**Delivered in v0.3.0 (D-025):** the in-console export-destination editor with
 conditional S3/SFTP/FTPS fields, add/edit/delete/pause controls, and write-only password
 replacement (the current secret is represented only as set/not-set and is never prefilled).
 
