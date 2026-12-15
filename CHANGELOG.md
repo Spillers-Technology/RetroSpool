@@ -28,6 +28,8 @@ All notable changes to retrospool are documented here. The format follows
   409 policy race-safe and preserving delivery history.
 
 ### Security
+- Pin the frontend development server to Vite 8.1.7 for
+  [CVE-2026-140097](docs/security/CVE-2026-140097.md).
 - SFTP/FTPS passwords pass through `SecretWriter` once and are represented to clients
   only by `secretSet`; edit forms never hydrate or prefill them. Every update/delete
   lookup combines the path tenant id with the destination id (D-008).
