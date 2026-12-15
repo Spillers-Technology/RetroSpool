@@ -205,7 +205,7 @@ by Spring Boot and authenticated at the Authentik boundary described above.
 Delivered in v0.2.0 (D-024): the standalone public `/submit` page — WS/HOD upload → draft
 review → Test Connection → submit — outside the admin identity gate.
 
-Delivered after v0.2.0 (D-025): a type-aware admin destination editor with create/edit,
+Delivered in v0.3.0 (D-025): a type-aware admin destination editor with create/edit,
 pause/enable, and delete controls. SFTP/FTPS passwords are submit-only and represented on
 reads solely by `secretSet`. Destination ids are always resolved together with the path's
 tenant id; rows with delivery history cannot be deleted. A live destination connection

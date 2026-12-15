@@ -6,7 +6,7 @@ an ACS session — and turns spool files into PDFs.
 
 Two ways to run it. If you have Docker, use Docker — it's one file and one command.
 
-> **Where the project is today (v0.2.0, pre-1.0):** the capture engine — format
+> **Where the project is today (v0.3.0, pre-1.0):** the capture engine — format
 > sniffing, PCL splitting, PCL→PDF rendering, tenant-scoped storage — is built and
 > verified end-to-end; the authenticated admin console covers submissions, tenants,
 > captures, and Test Connection; and the **public HOD/WS submission intake** (upload a
@@ -16,13 +16,25 @@ Two ways to run it. If you have Docker, use Docker — it's one file and one com
 
 ---
 
+## Upgrade from 0.2.0
+
+Back up PostgreSQL and retain your existing encryption keys before starting 0.3.0.
+Flyway V4 normalizes stored SFTP and FTPS settings and protects delivery history.
+After startup, check `/api/health` and open a tenant's **Destinations** tab to
+confirm the existing settings. Use **Pause** for a destination with delivery
+history. Export execution is still planned.
+
+To roll back, stop writes, preserve the current database, then restore the
+pre-upgrade database and matching 0.2.0 application together. Reconcile any
+changes made after the backup before reopening access.
+
 ## Option 1 — Docker (recommended)
 
 You need: [Docker](https://docs.docker.com/get-docker/) with Compose. That's it.
 
 ```bash
 mkdir retrospool && cd retrospool
-curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.2.0/quickstart/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Spillers-Technology/RetroSpool/v0.3.0/quickstart/docker-compose.yml
 docker compose up -d
 ```
 
@@ -79,18 +91,18 @@ have to read a lawyer's opinion on. Temurin means you never have to think about 
 
 ```bash
 # 1. Download the zip and its checksum from the releases page, then verify:
-sha256sum -c retrospool-0.2.0.zip.sha256        # Linux
-shasum -a 256 -c retrospool-0.2.0.zip.sha256    # macOS
+sha256sum -c retrospool-0.3.0.zip.sha256        # Linux
+shasum -a 256 -c retrospool-0.3.0.zip.sha256    # macOS
 # Windows (PowerShell): compare the two outputs
-#   Get-FileHash retrospool-0.2.0.zip; Get-Content retrospool-0.2.0.zip.sha256
+#   Get-FileHash retrospool-0.3.0.zip; Get-Content retrospool-0.3.0.zip.sha256
 
 # 2. Unzip. The bundle includes a docker-compose.yml for the supporting services
 #    (PostgreSQL, MinIO, and the PDF renderer built from the bundled source):
-cd retrospool-0.2.0
+cd retrospool-0.3.0
 docker compose up -d
 
 # 3. Run it:
-java -jar retrospool-0.2.0.jar --retrospool.admin.dev-user=local-admin
+java -jar retrospool-0.3.0.jar --retrospool.admin.dev-user=local-admin
 ```
 
 The app reads its configuration from environment variables — `DB_URL`, `DB_USER`,

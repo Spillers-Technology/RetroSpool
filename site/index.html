@@ -286,7 +286,7 @@ IBM i OUTQ ──▶ poll (JTOpen) ──▶ sniff format ──▶ split concat
   </section>
 
   <section>
-    <h2>What works today <span class="tag shipped">v0.2.0 · verified</span></h2>
+    <h2>What works today <span class="tag shipped">v0.3.0</span></h2>
     <p style="font-size:.9rem; color:var(--ink-soft); margin-top:0">
       The backend is exercised by unit + Testcontainers integration tests against real
       Postgres, MinIO, and the actual <code>gpcl6</code> sidecar. The production frontend
@@ -394,9 +394,9 @@ IBM i OUTQ ──▶ poll (JTOpen) ──▶ sniff format ──▶ split concat
   <section id="status">
     <h2>Status</h2>
     <p>
-      <strong>v0.2.0</strong> — pre-1.0 and honest about it. The capture-and-render core,
+      <strong>v0.3.0</strong> — pre-1.0 and honest about it. The capture-and-render core,
       authenticated admin API, React operator console, and the public HOD/WS submission
-      intake are delivered. Live queue polling and export fan-out remain next — both gated
+      intake are delivered. Operators can manage S3, SFTP and FTPS destinations per tenant. Live queue polling and export fan-out remain next — both gated
       on a real IBM i host, which is also what 1.0.0 waits on.
     </p>
     <ul class="grid">
@@ -404,7 +404,7 @@ IBM i OUTQ ──▶ poll (JTOpen) ──▶ sniff format ──▶ split concat
         <code>SecureAS400</code> and a synchronous Test Connection endpoint. The mechanism
         is wired and unit-tested; a live green signon awaits operator host + credentials
         (no IBM i emulator exists).</li>
-      <li><b>Persistence model <span class="tag shipped">shipped</span></b>Flyway V1+V2,
+      <li><b>Persistence model <span class="tag shipped">shipped</span></b>Flyway V1–V4,
         JPA entities and tenant-scoped repositories, write-only <code>SecretResolver</code>,
         and a reflection gate that fails the build on an un-scoped query.</li>
       <li><b>Capture pipeline <span class="tag shipped">shipped</span></b>Sniff &rarr; split
