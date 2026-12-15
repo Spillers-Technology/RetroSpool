@@ -22,10 +22,13 @@ All notable changes to retrospool are documented here. The format follows
 
 ### Security
 - Move the Java 21 backend to Spring Boot 3.5.16 with newer compatible
-  Tomcat, PostgreSQL JDBC, Jackson and Logback patches. Spring MVC 6.2.19
+  Tomcat, PostgreSQL JDBC, Jackson, Logback, Log4j and Netty dependencies.
+  Spring MVC 6.2.19
   still has advisories for [SSE fragment rendering](https://github.com/advisories/GHSA-j9f9-w8pj-32f8)
   and [XsltView](https://github.com/advisories/GHSA-pc63-qcmh-9cmg).
-  Review found no direct use of either feature. The Spring Boot 3.5 line has
+  Review found no direct use of either feature. Spring Web also has an
+  [EscapedErrors advisory](https://github.com/advisories/GHSA-549f-4rpc-3rw9).
+  Application validation handlers return JSON. The Spring Boot 3.5 line has
   reached the end of open-source support. Track the supported-line migration
   in [#7](https://github.com/Spillers-Technology/RetroSpool/issues/7).
 

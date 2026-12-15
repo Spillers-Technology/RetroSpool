@@ -26,6 +26,8 @@ extra["tomcat.version"] = "10.1.63"
 extra["postgresql.version"] = "42.7.15"
 extra["jackson-bom.version"] = "2.21.10"
 extra["logback.version"] = "1.5.38"
+extra["log4j2.version"] = "2.26.1"
+extra["netty.version"] = "4.1.142.Final"
 
 dependencies {
     // --- Web / persistence / ops (Apache-2.0) ---

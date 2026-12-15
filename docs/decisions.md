@@ -319,7 +319,7 @@ Testcontainers 1.21.4 directly. Retain the versioned Docker API path.
 
 [Spring identifies 3.5.16 as its final open-source 3.5 release](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/).
 This change reduces exposure while a supported platform migration is evaluated.
-Current same-line Tomcat, JDBC, Jackson and Logback patch versions override
+Updated Tomcat, JDBC, Jackson, Logback, Netty and Log4j versions override
 the frozen defaults. Re-evaluate these overrides at the next platform upgrade.
 Check the runtime classpath, packaged libraries, unit tests, licensing and
 PostgreSQL migrations on JDK 21 before accepting changes to these versions.
